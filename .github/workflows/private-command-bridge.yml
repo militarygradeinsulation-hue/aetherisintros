@@ -22,3 +22,19 @@ jobs:
       - run: bun run build
       - run: bunx tsc --noEmit
       - run: bunx vitest run src/lib/commandBridge.server.test.ts
+  propose-security-repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Propose compatible dependency security updates without pushing
+        run: |
+          bun audit fix
+          bun audit --audit-level=high
+          echo 'BRIDGE_REPAIR_DIFF_BEGIN'
+          git diff --no-color -- package.json bun.lock
+          echo 'BRIDGE_REPAIR_DIFF_END'

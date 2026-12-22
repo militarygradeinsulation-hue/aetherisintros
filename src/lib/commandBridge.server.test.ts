@@ -17,9 +17,9 @@ describe('Command account boundary',()=>{
   const fetcher=vi.fn().mockResolvedValue(Response.json({linked:true}));vi.stubGlobal('fetch',fetcher);
   const upsert=vi.fn().mockResolvedValue({error:null});mocks.from.mockReturnValue({upsert});
   const token='a'.repeat(64);await connectCommand(account,token);
-  expect(fetcher.mock.calls[0][0]).toBe('https://aetheriscommand.lovable.app/api/ask-intros-bridge');
-  expect(fetcher.mock.calls[0][1].headers['X-Intros-Account']).toBe(account);
-  expect(upsert.mock.calls[0][0]).toMatchObject({key:'ask_intros_command_bridge:'+account,value:'ciphertext'});
+  expect(fetcher.mock.calls[0]?.[0]).toBe('https://aetheriscommand.lovable.app/api/ask-intros-bridge');
+  expect(fetcher.mock.calls[0]?.[1]?.headers['X-Intros-Account']).toBe(account);
+  expect(upsert.mock.calls[0]?.[0]).toMatchObject({key:'ask_intros_command_bridge:'+account,value:'ciphertext'});
   expect(JSON.stringify(upsert.mock.calls)).not.toContain(token);
  });
  it('does not query Command if no link belongs to the account',async()=>{
