@@ -8,6 +8,7 @@ import { useContext, useEffect, useMemo, useState , useRef} from 'react'
 import {
   CalendarDays, ChevronLeft, ChevronRight, Clock, MapPin, Plus, Trash2, X,
 } from 'lucide-react'
+import { CommandBridge } from '../components/CommandBridge'
 import { supabase } from '@/integrations/supabase/client'
 import { Btn, Head } from '../ui'
 import { queueMeetingToOpen } from '../meetings'
@@ -292,6 +293,7 @@ export function CalendarPage() {
       proof="Your calendar is private to you. Nobody else in the network can see it."
       action={<Btn onClick={() => openNew(view === 'day' ? cursor : today)}><Plus size={14} /> New event</Btn>} />
 
+    <CommandBridge mode="calendar" />
     <div className="cal-bar">
       <div className="cal-move">
         <button onClick={() => step(-1)} aria-label="Previous"><ChevronLeft size={16} /></button>

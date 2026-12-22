@@ -1,3 +1,4 @@
+import { CommandBridge } from '../components/CommandBridge'
 import { CrmOpportunityReadiness } from '../components/CrmOpportunityReadiness'
 /**
  * AETHERIS CRM — the operating layer over one account-scoped data graph.
@@ -184,6 +185,7 @@ export default function CrmPage({ section }: { section?: 'crm' | 'pipeline' | un
       proof="Private to your account. Nothing here is visible to the network."
       action={<Btn onClick={() => setCreating(section === 'pipeline' ? 'opportunity' : 'person')}><Plus size={14} /> {section === 'pipeline' ? 'New opportunity' : 'New person'}</Btn>} />
 
+    <CommandBridge mode="crm" />
     {section !== 'pipeline' && switcher}
     {section !== 'pipeline' && access.isAdmin && <div className="ops-toolbar"><Btn kind="secondary" onClick={() => setProspecting(true)}><Target size={14} /> Prospect Intelligence</Btn></div>}
 
