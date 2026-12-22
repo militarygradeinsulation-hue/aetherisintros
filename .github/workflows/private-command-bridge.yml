@@ -1,0 +1,24 @@
+name: Private Command bridge validation
+on:
+  pull_request:
+    paths:
+      - 'src/lib/commandBridge*'
+      - 'src/aetheris/components/CommandBridge.tsx'
+      - 'src/aetheris/components/command-bridge.css'
+      - 'src/aetheris/pages/CrmPage.tsx'
+      - 'src/aetheris/pages/CalendarPage.tsx'
+      - '.github/workflows/private-command-bridge.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - run: bunx tsc --noEmit
+      - run: bunx vitest run src/lib/commandBridge.server.test.ts
