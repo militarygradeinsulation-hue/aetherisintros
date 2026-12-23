@@ -31,8 +31,8 @@ export function MembershipLevels() {
     <header className="parity-head"><div><h2>Choose how far your membership goes.</h2><p className="og-note">Start free. Verify your LinkedIn account for networking. Paid membership adds full member access and your black ID card.</p></div></header>
     {loaded && !access && <p role="status" className="og-note">These access levels are being prepared. Your existing membership and card remain unchanged.</p>}
     <div className="parity-grid">
-      <article className="module"><h3>Basic · Free</h3><p>Your profile and browsing.</p><p className="og-note">No LinkedIn account required. Posting, messaging, introductions, and business tools are not included.</p></article>
-      <article className="module"><h3><Linkedin className="inline h-4 w-4" aria-hidden /> LinkedIn verified</h3><p>Posting, messaging, and introductions.</p><p className="og-note">Connect your own LinkedIn account to verify ownership. Business tools and the black ID card belong to paid membership.</p>
+      <article className="module"><h3>Basic · Free</h3><p>Your profile, CRM, AI Butler, posts, meeting notes and team tools.</p><p className="og-note">No LinkedIn account required.</p></article>
+      <article className="module"><h3><Linkedin className="inline h-4 w-4" aria-hidden /> LinkedIn verified</h3><p>Messaging and introductions.</p><p className="og-note">Connect your own LinkedIn account to verify ownership. The black ID card belongs to paid membership.</p>
         {access?.linkedinVerified ? <p role="status"><BadgeCheck className="inline h-4 w-4" aria-hidden /> LinkedIn ownership verified</p> : <Button className="btn secondary" onClick={() => void connect()} disabled={busy || provider !== 'enabled'}>{busy ? 'Connecting…' : 'Verify with LinkedIn'}</Button>}
         {provider !== 'enabled' && <p className="og-note">LinkedIn verification is not available yet. You can still create and use a Basic account.</p>}
       </article>
