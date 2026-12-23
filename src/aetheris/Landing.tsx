@@ -17,6 +17,7 @@ import './compact-homepage.css'
 import './editorial-media.css'
 import './public-burnt-orange.css'
 import './home-slides.css'
+import './home-feature-image.css'
 
 /** Short, concrete ideas for exploring Ask Intros without signing in. */
 const BUTLER_IDEAS = [
@@ -91,6 +92,19 @@ function JoinAction({ signedIn, className = '' }: { signedIn: boolean; className
     : <Link className={className} to="/auth" search={{ mode: 'signup' }}>Create free account <ArrowUpRight aria-hidden="true" size={16} /></Link>
 }
 
+const FEATURE_ALT = 'You, minus the typing. Your MindPrint is how you think and talk. Butler uses it to write like you. Also: a built-in CRM, AI meeting notes and help with your team. Nothing posts until you say yes. Free to use.'
+
+/** Lead homepage artwork. The whole picture is the signup link. */
+function FeatureImage({ signedIn }: { signedIn: boolean }) {
+  const art = <picture>
+    <source media="(max-width: 760px)" srcSet="/home/mindprint-mobile.webp" width={1080} height={1350} />
+    <img src="/home/mindprint-desktop.webp" width={1920} height={1080} alt={FEATURE_ALT} decoding="async" />
+  </picture>
+  return <div className="ael-feature-image" role="group" aria-label="What Ask Intros does for you">
+    {signedIn ? <Link to="/app">{art}</Link> : <Link to="/auth" search={{ mode: 'signup' }}>{art}</Link>}
+  </div>
+}
+
 export default function Landing() {
   const { access } = useAccess()
   const signedIn = access.signedIn
@@ -114,6 +128,8 @@ export default function Landing() {
         <JoinAction signedIn={signedIn} className="ael-nav-cta ai-gradient-button" />
       </div>
     </header>
+
+    <FeatureImage signedIn={signedIn} />
 
     <LovablePartnerSpotlight />
 
