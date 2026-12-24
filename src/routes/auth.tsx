@@ -318,7 +318,7 @@ function AuthPage() {
         {mode === 'signin' ? 'New to Ask Intros? Create your account.' : 'Back to sign in'}
       </button>
       {mode === 'reset' && <button type="button" className="auth-switch" onClick={() => { setMode('forgot'); setError(''); setNotice('') }}>Request a new reset link</button>}
-      <p className="auth-notice">Membership update: verified LinkedIn ownership adds posting, messages and introductions; paid membership adds full member access and the black ID card. These new access levels are being prepared; existing membership stays unchanged.</p>
+      <p className="auth-notice">Free to use: your profile, CRM, AI Butler, posts, meeting notes and team tools. Verified LinkedIn ownership adds messages and introductions. Paid membership adds the black ID card. Existing membership stays unchanged.</p>
       <Link to="/early-access" className="auth-switch">Start with a free Basic account.</Link>
       <Link to="/demo" className="auth-switch">Not ready to join? Open the demo.</Link>
 

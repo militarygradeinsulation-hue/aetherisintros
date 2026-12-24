@@ -131,7 +131,6 @@ export default function Landing() {
 
     <FeatureImage signedIn={signedIn} />
 
-    <LovablePartnerSpotlight />
 
     <section className="ael-hero ael-hero--carousel" id="ael-main" aria-labelledby="ael-hero-title">
       <h1 id="ael-hero-title" className="sr-only">Ask Intros — CEO and executive networking through warm, double opt-in introductions.</h1>
@@ -175,6 +174,8 @@ export default function Landing() {
       secondaryHref="/demo"
       secondaryLabel="Try the live experience"
     />
+
+    <LovablePartnerSpotlight compact />
 
     <footer className="ael-compact-footer">
       <Link to="/" className="ael-compact-footer-brand" aria-label="Ask Intros home"><span className="stencil-footer-wordmark" style={{ color: "var(--st-ink)", backgroundColor: "var(--st-bg)" }}>ASK INTROS</span></Link>
