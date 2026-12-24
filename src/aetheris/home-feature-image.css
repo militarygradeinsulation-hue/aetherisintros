@@ -5,6 +5,7 @@
   .ael.ael-compact .ael-feature-image ~ .ael-hero { padding-top: 24px; }
 }
 @media (min-width: 1100px) { .ael-feature-image { margin-top: 210px; } }
+.ael.ael-compact .lv-partner-2026--compact .lv-partner-2026__desktop { margin: 0 auto; }
 .ael-feature-image a { display: block; border-radius: 18px; overflow: hidden; }
 .ael-feature-image a:focus-visible { outline: 3px solid #ffb244; outline-offset: 4px; }
 .ael-feature-image img { display: block; width: 100%; height: auto; }
