@@ -16,7 +16,11 @@ export function packEvidenceSegments(segments: readonly EvidenceSegment[]) {
     uniqueChars: blocks.reduce((n, s) => n + s.length, 0) };
 }
 export function restoreEvidence(pack: ReturnType<typeof packEvidenceSegments>): EvidenceSegment[] {
-  return pack.references.map(({id, source, block}) => ({id, source, text: pack.blocks[block]}));
+  return pack.references.map(({id, source, block}) => {
+    const text = pack.blocks[block];
+    if (text === undefined) throw new Error("Invalid evidence reference");
+    return {id, source, text};
+  });
 }
 type Message = { role: string; content: unknown };
 /** Recognize only exact repeated plain assistant context. Preserve all other turns. */
@@ -39,7 +43,7 @@ export function prepareAiMessages<T extends Message>(messages: readonly T[]): T[
  * No automatic customer data transfer or fallback to remote model providers.
  */
 export async function requestCore<T>(config: {origin: string; token: string; scope: string},
-  operation: "compact" | "evidence/put" | "evidence/search" | "document" | "local-chat" | "notes" | "capabilities",
+  operation: "compact" | "evidence/put" | "evidence/search" | "document" | "local-chat" | "notes" | "capabilities" | "inspect-html" | "diagram" | "skill-preflight" | "route",
   payload: unknown, fetcher: typeof fetch = fetch): Promise<T> {
   const url = new URL(config.origin);
   if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash ||
