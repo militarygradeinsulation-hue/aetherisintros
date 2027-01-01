@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {packEvidenceSegments, restoreEvidence, prepareAiMessages, requestCore} from "./intelligence-core.ts";
+import {packEvidenceSegments, restoreEvidence, prepareAiMessages, requestCore} from "../../src/lib/intelligence-core.ts";
 const evidence = [{id:"a",source:"first",text:"$100"}, {id:"b",source:"second",text:"$100"}];
 const p=packEvidenceSegments(evidence);
 assert.equal(p.blocks.length,1); assert.deepEqual(restoreEvidence(p),evidence);

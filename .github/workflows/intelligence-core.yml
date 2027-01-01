@@ -1,0 +1,17 @@
+name: Intelligence Core contract
+on:
+  pull_request:
+    paths: ['src/lib/intelligence-core.ts','.github/tests/intelligence-core.selftest.mts','.github/workflows/intelligence-core.yml']
+  push:
+    paths: ['src/lib/intelligence-core.ts','.github/tests/intelligence-core.selftest.mts','.github/workflows/intelligence-core.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --experimental-strip-types .github/tests/intelligence-core.selftest.mts
