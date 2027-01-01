@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {packEvidenceSegments, restoreEvidence, prepareAiMessages, requestCore} from "./intelligence-core.ts";
+const evidence = [{id:"a",source:"first",text:"$100"}, {id:"b",source:"second",text:"$100"}];
+const p=packEvidenceSegments(evidence);
+assert.equal(p.blocks.length,1); assert.deepEqual(restoreEvidence(p),evidence);
+const text="Verified evidence ".repeat(30);
+const a={role:"assistant",content:text}; const u={role:"user",content:text};
+assert.deepEqual(prepareAiMessages([a,a,u,u]),[a,u,u]);
+assert.equal(prepareAiMessages([{...a,tool_calls:[1]},{...a,tool_calls:[1]}]).length,2);
+assert.equal(prepareAiMessages([a,{...a,content:"`code`"+text}]).length,2);
+await assert.rejects(requestCore({origin:"http://example.com",token:"a".repeat(32),scope:"a"}, "capabilities",{}));
+console.log("Intelligence Core context tests passed");

@@ -1,3 +1,4 @@
+import { prepareAiMessages } from "./intelligence-core";
 import { boundedBody } from './public-fetch.server'
 /**
  * Server-only AI calls through the Lovable AI gateway (and RouteLLM),
@@ -85,7 +86,7 @@ export async function gatewayChat({ system, messages, tools = [], maxSteps = 8 }
   if (!apiKey) throw new Error('missing-key')
 
   const deadline = AbortSignal.timeout(45_000)
-  const input: unknown[] = messages.map(m => ({ role: m.role, content: typeof m.content === 'string' ? m.content : m.content.map(part => part.type === 'text' ? { type: 'input_text', text: part.text } : { type: 'input_image', image_url: part.image_url.url }) }))
+  const input: unknown[] = prepareAiMessages(messages).map(m => ({ role: m.role, content: typeof m.content === 'string' ? m.content : m.content.map(part => part.type === 'text' ? { type: 'input_text', text: part.text } : { type: 'input_image', image_url: part.image_url.url }) }))
   const wireTools = tools.map(t => ({
     type: 'function',
     name: t.name,
@@ -143,7 +144,7 @@ export async function routeLlmChat({ system, messages, tools = [], maxSteps = 8 
   if (!apiKey) throw new Error('missing-key')
 
   const deadline = AbortSignal.timeout(45_000)
-  const wireMessages: unknown[] = [{ role: 'system', content: system }, ...messages]
+  const wireMessages: unknown[] = [{ role: 'system', content: system }, ...prepareAiMessages(messages)]
   const wireTools = tools.map(t => ({
     type: 'function',
     function: { name: t.name, description: t.description, parameters: t.parameters },
